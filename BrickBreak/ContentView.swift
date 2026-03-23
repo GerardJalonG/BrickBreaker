@@ -1,21 +1,33 @@
-//
-//  ContentView.swift
-//  BrickBreak
-//
-//  Created by alumne on 23/03/2026.
-//
-
 import SwiftUI
 
 struct ContentView: View {
+    @EnvironmentObject var vm: GameViewModel
+    
     var body: some View {
-        Text("Hello, world!")
-            .padding()
+        ZStack {
+            Color.black
+                .ignoresSafeArea()
+            
+            if let paddle = vm.paddle {
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(.blue)
+                    .frame(width: paddle.width, height: paddle.height)
+                    .position(x: paddle.center.x, y: paddle.center.y)
+            }
+        }
+        .contentShape(Rectangle())
+        .gesture(
+            DragGesture()
+                .onChanged { value in
+                    vm.movePaddle(to: value.location.x)
+                }
+        )
     }
 }
 
 struct ContentView_Previews: PreviewProvider {
     static var previews: some View {
         ContentView()
+            .environmentObject(GameViewModel())
     }
 }

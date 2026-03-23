@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 50;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -21,6 +21,11 @@
 		EF5CC9892F719D9D00DFA231 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		EF5CC98B2F719D9D00DFA231 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		BF6F82712F71A13100FF46AA /* Models */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Models; sourceTree = "<group>"; };
+		BF6F82732F71A13100FF46AA /* ViewModel */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = ViewModel; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		EF5CC97C2F719D9400DFA231 /* Frameworks */ = {
@@ -52,6 +57,8 @@
 		EF5CC9812F719D9400DFA231 /* BrickBreak */ = {
 			isa = PBXGroup;
 			children = (
+				BF6F82712F71A13100FF46AA /* Models */,
+				BF6F82732F71A13100FF46AA /* ViewModel */,
 				EF5CC9822F719D9400DFA231 /* BrickBreakApp.swift */,
 				EF5CC9842F719D9400DFA231 /* ContentView.swift */,
 				EF5CC9862F719D9D00DFA231 /* Assets.xcassets */,
@@ -83,6 +90,10 @@
 			buildRules = (
 			);
 			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				BF6F82712F71A13100FF46AA /* Models */,
+				BF6F82732F71A13100FF46AA /* ViewModel */,
 			);
 			name = BrickBreak;
 			productName = BrickBreak;
