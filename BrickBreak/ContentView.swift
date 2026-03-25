@@ -8,6 +8,33 @@ struct ContentView: View {
             Color.black
                 .ignoresSafeArea()
             
+            VStack {
+                HStack {
+                    Text("Score: \(vm.gameState.score)")
+                        .foregroundColor(.white)
+                        .font(.headline)
+                    
+                    Spacer()
+                     
+                    Text("Level: \(vm.gameState.level)")
+                        .foregroundColor(.white)
+                        .font(.headline)
+                    
+                    Spacer()
+                    
+                    HStack(spacing: 4) {
+                        ForEach(0..<vm.gameState.lives, id: \.self) { _ in
+                            Image(systemName: "heart.fill")
+                                .foregroundColor(.red)
+                        }
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 20)
+                
+                Spacer()
+            }
+            
             if let ball = vm.ball {
                 Circle()
                     .fill(.white)

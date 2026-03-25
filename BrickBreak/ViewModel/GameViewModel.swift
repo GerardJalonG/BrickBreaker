@@ -11,6 +11,7 @@ import SwiftUI
 class GameViewModel: ObservableObject {
     @Published var paddle: Paddle?
     @Published var ball: Ball?
+    @Published var gameState = GameState()
     
     init() {
         let screen = UIScreen.main.bounds
