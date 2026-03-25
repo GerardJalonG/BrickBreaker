@@ -8,6 +8,13 @@ struct ContentView: View {
             Color.black
                 .ignoresSafeArea()
             
+            if let ball = vm.ball {
+                Circle()
+                    .fill(.white)
+                    .frame(width: ball.width, height: ball.height)
+                    .position(x: ball.center.x, y: ball.center.y)
+            }
+            
             if let paddle = vm.paddle {
                 RoundedRectangle(cornerRadius: 10)
                     .fill(.blue)

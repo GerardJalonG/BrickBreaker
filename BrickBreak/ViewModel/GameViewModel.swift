@@ -10,17 +10,29 @@ import SwiftUI
 
 class GameViewModel: ObservableObject {
     @Published var paddle: Paddle?
+    @Published var ball: Ball?
     
     init() {
         let screen = UIScreen.main.bounds
         
-        paddle = Paddle(
+        let initialPaddle = Paddle(
             center: CGPoint(
                 x: screen.midX,
                 y: screen.maxY - 150
             ),
             width: 120,
             height: 20
+        )
+        
+        self.paddle = initialPaddle
+        
+        self.ball = Ball (
+            center: CGPoint(
+                x: initialPaddle.center.x,
+                y: initialPaddle.center.y - 25
+            ),
+            width: 16,
+            height: 16
         )
     }
     
@@ -39,5 +51,10 @@ class GameViewModel: ObservableObject {
             )
             
             self.paddle = paddle
+        
+            if let ball = ball {
+                ball.center.x = newX
+                self.ball = ball
+            }
         }
 }
