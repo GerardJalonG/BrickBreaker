@@ -35,6 +35,13 @@ struct ContentView: View {
                 Spacer()
             }
             
+            ForEach(vm.bricks) { brick in
+                RoundedRectangle(cornerRadius: 6)
+                    .fill(.orange)
+                    .frame(width: brick.width, height: brick.height)
+                    .position(x: brick.center.x, y: brick.center.y)
+            }
+            
             if let ball = vm.ball {
                 Circle()
                     .fill(.white)
