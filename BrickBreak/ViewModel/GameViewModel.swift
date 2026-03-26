@@ -36,7 +36,8 @@ class GameViewModel: ObservableObject {
                 y: initialPaddle.center.y - 25
             ),
             width: 16,
-            height: 16
+            height: 16,
+            direction: randomInitialDirection()
         )
         
         generateBricks()
@@ -59,6 +60,11 @@ class GameViewModel: ObservableObject {
         checkBottomCollision()
         checkBrickCollision()
         checkLevelCompleted()
+    }
+    
+    func randomInitialDirection() -> BallDirection {
+        let directions: [BallDirection] = [.up, .upLeft, .upRight]
+        return directions.randomElement() ?? .upRight
     }
     
     func moveBall() {
@@ -97,7 +103,7 @@ class GameViewModel: ObservableObject {
         for brick in bricks {
             if ball.checkCollisionWith(brick.frame) {
                 bricks.removeAll { $0.id == brick.id }
-                gameState.score += 10
+                gameState.score += selectedDifficulty.pointsPerBrick
                 
                 switch ball.direction {
                 case .up:
@@ -125,7 +131,7 @@ class GameViewModel: ObservableObject {
             gameState.level += 1
             
             if let ball = ball {
-                ball.speed += 1
+                ball.speed += selectedDifficulty.speedIncreasePerLevel
                 self.ball = ball
             }
             
@@ -183,10 +189,11 @@ class GameViewModel: ObservableObject {
         
         if ball.checkCollisionWith(paddle.frame) {
             let paddleCenterX = paddle.center.x
+            let centerMargin: CGFloat = 10
             
-            if ball.center.x < paddleCenterX - 20 {
+            if ball.center.x < paddleCenterX - centerMargin {
                 ball.direction = .upLeft
-            } else if ball.center.x > paddleCenterX + 20 {
+            } else if ball.center.x > paddleCenterX + centerMargin {
                 ball.direction = .upRight
             } else {
                 ball.direction = .up
@@ -218,15 +225,7 @@ class GameViewModel: ObservableObject {
     
     func resetPositions() {
         let screen = UIScreen.main.bounds
-        
-        let initialSpeed: CGFloat
-        switch selectedDifficulty {
-        case .easy:
-            initialSpeed = 2
-        case .hard:
-            initialSpeed = 3
-        }
-        
+        let initialSpeed = selectedDifficulty.initialBallSpeed
         let currentSpeed = ball?.speed ?? initialSpeed
         
         let initialPaddle = Paddle(
@@ -248,12 +247,18 @@ class GameViewModel: ObservableObject {
             width: 16,
             height: 16,
             speed: currentSpeed,
-            direction: .upRight
+            direction: randomInitialDirection()
         )
     }
     
     func restartGame() {
-        gameState = GameState()
+        gameState = GameState(
+            score: 0,
+            lives: selectedDifficulty.initialLives,
+            level: 1,
+            isGameOver: false
+        )
+        
         ball = nil
         resetPositions()
         generateBricks()

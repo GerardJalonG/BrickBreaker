@@ -24,7 +24,7 @@ class Ball: Sprite {
         width: CGFloat,
         height: CGFloat,
         speed: CGFloat = 5,
-        direction: BallDirection = .upRight
+        direction: BallDirection = .up
     ) {
         self.speed = speed
         self.direction = direction
