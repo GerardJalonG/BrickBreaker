@@ -14,6 +14,7 @@ class GameViewModel: ObservableObject {
     @Published var gameState = GameState()
     @Published var bricks: [Brick] = []
     @Published var selectedDifficulty: GameDifficulty = .easy
+    @Published var isWaitingForTap = true
     private var displayLink: CADisplayLink?
     
     init() {
@@ -43,6 +44,10 @@ class GameViewModel: ObservableObject {
         generateBricks()
     }
     
+    func startRound() {
+        isWaitingForTap = false
+    }
+    
     func startGameLoop() {
         displayLink = CADisplayLink(target: self, selector: #selector(gameLoop))
         displayLink?.add(to: .current, forMode: .default)
@@ -54,6 +59,7 @@ class GameViewModel: ObservableObject {
     }
 
     @objc func gameLoop() {
+        guard !isWaitingForTap else { return }
         moveBall()
         checkWallCollisions()
         checkPaddleCollision()
@@ -249,6 +255,8 @@ class GameViewModel: ObservableObject {
             speed: currentSpeed,
             direction: randomInitialDirection()
         )
+        
+        isWaitingForTap = true
     }
     
     func restartGame() {

@@ -118,7 +118,13 @@ struct GameView: View {
                 .onChanged { value in
                     vm.movePaddle(to: value.location.x)
                 }
+            
         )
+        .onTapGesture {
+                    if vm.isWaitingForTap && !vm.gameState.isGameOver {
+                        vm.startRound()
+                    }
+                }
         .onAppear {
             vm.startGameLoop()
         }
