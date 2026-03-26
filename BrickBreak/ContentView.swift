@@ -1,7 +1,15 @@
+//
+//  ContentView.swift
+//  BrickBreak
+//
+//  Created by Dean Martin Garcia on 26/3/26.
+//
+
 import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject var vm: GameViewModel
+    var onBackToMenu: () -> Void
     
     var body: some View {
         ZStack {
@@ -68,18 +76,14 @@ struct ContentView: View {
         .alert(isPresented: $vm.gameState.isGameOver) {
             Alert(
                 title: Text("Game Over"),
-                message: Text("¿Quieres volver a jugar?"),
-                dismissButton: .default(Text("Reiniciar")) {
+                message: Text("¿Qué quieres hacer?"),
+                primaryButton: .default(Text("Reiniciar")) {
                     vm.restartGame()
+                },
+                secondaryButton: .destructive(Text("Menú")) {
+                    onBackToMenu()
                 }
             )
         }
-    }
-}
-
-struct ContentView_Previews: PreviewProvider {
-    static var previews: some View {
-        ContentView()
-            .environmentObject(GameViewModel())
     }
 }

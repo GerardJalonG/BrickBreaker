@@ -122,12 +122,14 @@ class GameViewModel: ObservableObject {
     func checkLevelCompleted() {
         if bricks.isEmpty {
             gameState.level += 1
-            generateBricks()
             
             if let ball = ball {
-                ball.speed += 2
+                ball.speed += 1
                 self.ball = ball
             }
+            
+            generateBricks()
+            resetPositions()
         }
     }
     
@@ -215,6 +217,7 @@ class GameViewModel: ObservableObject {
     
     func resetPositions() {
         let screen = UIScreen.main.bounds
+        let currentSpeed = ball?.speed ?? 4
         
         let initialPaddle = Paddle(
             center: CGPoint(
@@ -233,7 +236,9 @@ class GameViewModel: ObservableObject {
                 y: initialPaddle.center.y - 25
             ),
             width: 16,
-            height: 16
+            height: 16,
+            speed: currentSpeed,
+            direction: .upRight
         )
     }
     

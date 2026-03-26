@@ -7,16 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		BF05265A2F755F8200B9EB6E /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0526592F755F7F00B9EB6E /* ContentView.swift */; };
 		EF5CC9832F719D9400DFA231 /* BrickBreakApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF5CC9822F719D9400DFA231 /* BrickBreakApp.swift */; };
-		EF5CC9852F719D9400DFA231 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF5CC9842F719D9400DFA231 /* ContentView.swift */; };
 		EF5CC9872F719D9D00DFA231 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EF5CC9862F719D9D00DFA231 /* Assets.xcassets */; };
 		EF5CC98A2F719D9D00DFA231 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EF5CC9892F719D9D00DFA231 /* Preview Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		BF0526592F755F7F00B9EB6E /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		EF5CC97F2F719D9400DFA231 /* BrickBreak.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BrickBreak.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EF5CC9822F719D9400DFA231 /* BrickBreakApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrickBreakApp.swift; sourceTree = "<group>"; };
-		EF5CC9842F719D9400DFA231 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		EF5CC9862F719D9D00DFA231 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		EF5CC9892F719D9D00DFA231 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		EF5CC98B2F719D9D00DFA231 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -60,7 +60,7 @@
 				BF6F82712F71A13100FF46AA /* Models */,
 				BF6F82732F71A13100FF46AA /* ViewModel */,
 				EF5CC9822F719D9400DFA231 /* BrickBreakApp.swift */,
-				EF5CC9842F719D9400DFA231 /* ContentView.swift */,
+				BF0526592F755F7F00B9EB6E /* ContentView.swift */,
 				EF5CC9862F719D9D00DFA231 /* Assets.xcassets */,
 				EF5CC98B2F719D9D00DFA231 /* Info.plist */,
 				EF5CC9882F719D9D00DFA231 /* Preview Content */,
@@ -149,7 +149,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				EF5CC9852F719D9400DFA231 /* ContentView.swift in Sources */,
+				BF05265A2F755F8200B9EB6E /* ContentView.swift in Sources */,
 				EF5CC9832F719D9400DFA231 /* BrickBreakApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
