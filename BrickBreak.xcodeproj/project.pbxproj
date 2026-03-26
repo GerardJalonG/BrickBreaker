@@ -7,12 +7,20 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		BFCA733A2F75928300143322 /* menu_sound.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BFCA73392F75928300143322 /* menu_sound.mp3 */; };
+		BFCA733C2F75929C00143322 /* game_sound.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BFCA733B2F75929C00143322 /* game_sound.mp3 */; };
+		BFCA733E2F7592B100143322 /* game_over_sound.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BFCA733D2F7592B100143322 /* game_over_sound.mp3 */; };
+		BFCA73402F7592C500143322 /* break_brick_sound.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BFCA733F2F7592C500143322 /* break_brick_sound.mp3 */; };
 		EF5CC9832F719D9400DFA231 /* BrickBreakApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF5CC9822F719D9400DFA231 /* BrickBreakApp.swift */; };
 		EF5CC9872F719D9D00DFA231 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EF5CC9862F719D9D00DFA231 /* Assets.xcassets */; };
 		EF5CC98A2F719D9D00DFA231 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EF5CC9892F719D9D00DFA231 /* Preview Assets.xcassets */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		BFCA73392F75928300143322 /* menu_sound.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = menu_sound.mp3; sourceTree = "<group>"; };
+		BFCA733B2F75929C00143322 /* game_sound.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = game_sound.mp3; sourceTree = "<group>"; };
+		BFCA733D2F7592B100143322 /* game_over_sound.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = game_over_sound.mp3; sourceTree = "<group>"; };
+		BFCA733F2F7592C500143322 /* break_brick_sound.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = break_brick_sound.mp3; sourceTree = "<group>"; };
 		EF5CC97F2F719D9400DFA231 /* BrickBreak.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BrickBreak.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EF5CC9822F719D9400DFA231 /* BrickBreakApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrickBreakApp.swift; sourceTree = "<group>"; };
 		EF5CC9862F719D9D00DFA231 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -24,6 +32,7 @@
 		BF05265B2F75602600B9EB6E /* Views */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Views; sourceTree = "<group>"; };
 		BF6F82712F71A13100FF46AA /* Models */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Models; sourceTree = "<group>"; };
 		BF6F82732F71A13100FF46AA /* ViewModel */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = ViewModel; sourceTree = "<group>"; };
+		BFCA73432F7594C400143322 /* Music */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Music; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -37,6 +46,17 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		BFCA73302F758CA500143322 /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				BFCA73392F75928300143322 /* menu_sound.mp3 */,
+				BFCA733B2F75929C00143322 /* game_sound.mp3 */,
+				BFCA733D2F7592B100143322 /* game_over_sound.mp3 */,
+				BFCA733F2F7592C500143322 /* break_brick_sound.mp3 */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
 		EF5CC9762F719D9400DFA231 = {
 			isa = PBXGroup;
 			children = (
@@ -56,6 +76,8 @@
 		EF5CC9812F719D9400DFA231 /* BrickBreak */ = {
 			isa = PBXGroup;
 			children = (
+				BFCA73432F7594C400143322 /* Music */,
+				BFCA73302F758CA500143322 /* Sounds */,
 				BF05265B2F75602600B9EB6E /* Views */,
 				BF6F82712F71A13100FF46AA /* Models */,
 				BF6F82732F71A13100FF46AA /* ViewModel */,
@@ -94,6 +116,7 @@
 				BF05265B2F75602600B9EB6E /* Views */,
 				BF6F82712F71A13100FF46AA /* Models */,
 				BF6F82732F71A13100FF46AA /* ViewModel */,
+				BFCA73432F7594C400143322 /* Music */,
 			);
 			name = BrickBreak;
 			productName = BrickBreak;
@@ -139,6 +162,10 @@
 			files = (
 				EF5CC98A2F719D9D00DFA231 /* Preview Assets.xcassets in Resources */,
 				EF5CC9872F719D9D00DFA231 /* Assets.xcassets in Resources */,
+				BFCA733A2F75928300143322 /* menu_sound.mp3 in Resources */,
+				BFCA733C2F75929C00143322 /* game_sound.mp3 in Resources */,
+				BFCA73402F7592C500143322 /* break_brick_sound.mp3 in Resources */,
+				BFCA733E2F7592B100143322 /* game_over_sound.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
