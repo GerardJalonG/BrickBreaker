@@ -1,13 +1,12 @@
 //
-//  ContentView.swift
+//  GameView.swift
 //  BrickBreak
 //
 //  Created by Dean Martin Garcia on 26/3/26.
 //
-
 import SwiftUI
 
-struct ContentView: View {
+struct GameView: View {
     @EnvironmentObject var vm: GameViewModel
     var onBackToMenu: () -> Void
     
@@ -62,6 +61,56 @@ struct ContentView: View {
                     .frame(width: paddle.width, height: paddle.height)
                     .position(x: paddle.center.x, y: paddle.center.y)
             }
+            
+            if vm.gameState.isGameOver {
+                Color.black.opacity(0.45)
+                    .ignoresSafeArea()
+                
+                VStack(spacing: 20) {
+                    Text("Game Over")
+                        .font(.title2)
+                        .fontWeight(.bold)
+                        .foregroundColor(.black)
+                    
+                    Text("¿Qué quieres hacer?")
+                        .font(.headline)
+                        .foregroundColor(.gray)
+                        .multilineTextAlignment(.center)
+                    
+                    HStack(spacing: 16) {
+                        Button(action: {
+                            vm.restartGame()
+                        }) {
+                            Text("Reiniciar")
+                                .font(.headline)
+                                .foregroundColor(.black)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 14)
+                                .background(Color.gray.opacity(0.25))
+                                .cornerRadius(18)
+                        }
+                        
+                        Button(action: {
+                            vm.stopGameLoop()
+                            vm.gameState.isGameOver = false
+                            onBackToMenu()
+                        }) {
+                            Text("Menú")
+                                .font(.headline)
+                                .foregroundColor(.red)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, 14)
+                                .background(Color.gray.opacity(0.25))
+                                .cornerRadius(18)
+                        }
+                    }
+                }
+                .padding(24)
+                .frame(width: 300)
+                .background(Color.white)
+                .cornerRadius(30)
+                .shadow(radius: 20)
+            }
         }
         .contentShape(Rectangle())
         .gesture(
@@ -72,18 +121,6 @@ struct ContentView: View {
         )
         .onAppear {
             vm.startGameLoop()
-        }
-        .alert(isPresented: $vm.gameState.isGameOver) {
-            Alert(
-                title: Text("Game Over"),
-                message: Text("¿Qué quieres hacer?"),
-                primaryButton: .default(Text("Reiniciar")) {
-                    vm.restartGame()
-                },
-                secondaryButton: .destructive(Text("Menú")) {
-                    onBackToMenu()
-                }
-            )
         }
     }
 }

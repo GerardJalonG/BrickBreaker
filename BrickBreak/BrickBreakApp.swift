@@ -9,9 +9,10 @@ import SwiftUI
 
 @main
 struct BrickBreakApp: App {
+    @StateObject var vm = GameViewModel()
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView().environmentObject(vm)
         }
     }
 }

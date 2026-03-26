@@ -13,6 +13,7 @@ class GameViewModel: ObservableObject {
     @Published var ball: Ball?
     @Published var gameState = GameState()
     @Published var bricks: [Brick] = []
+    @Published var selectedDifficulty: GameDifficulty = .easy
     private var displayLink: CADisplayLink?
     
     init() {
@@ -217,7 +218,16 @@ class GameViewModel: ObservableObject {
     
     func resetPositions() {
         let screen = UIScreen.main.bounds
-        let currentSpeed = ball?.speed ?? 4
+        
+        let initialSpeed: CGFloat
+        switch selectedDifficulty {
+        case .easy:
+            initialSpeed = 2
+        case .hard:
+            initialSpeed = 3
+        }
+        
+        let currentSpeed = ball?.speed ?? initialSpeed
         
         let initialPaddle = Paddle(
             center: CGPoint(
@@ -244,6 +254,7 @@ class GameViewModel: ObservableObject {
     
     func restartGame() {
         gameState = GameState()
+        ball = nil
         resetPositions()
         generateBricks()
         startGameLoop()
