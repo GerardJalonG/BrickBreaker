@@ -4,7 +4,6 @@
 //
 //  Created by Dean Martin Garcia on 23/3/26.
 //
-
 import Foundation
 import SwiftUI
 
@@ -16,6 +15,8 @@ class GameViewModel: ObservableObject {
     @Published var selectedDifficulty: GameDifficulty = .easy
     @Published var isWaitingForTap = true
     private var displayLink: CADisplayLink?
+    private var breakBrickSound = SoundEffectViewModel(soundName: "break_brick_sound")
+    private var gameOverSound = SoundEffectViewModel(soundName: "game_over_sound")
     
     init() {
         let screen = UIScreen.main.bounds
@@ -31,7 +32,7 @@ class GameViewModel: ObservableObject {
         
         self.paddle = initialPaddle
         
-        self.ball = Ball (
+        self.ball = Ball(
             center: CGPoint(
                 x: initialPaddle.center.x,
                 y: initialPaddle.center.y - 25
@@ -52,12 +53,12 @@ class GameViewModel: ObservableObject {
         displayLink = CADisplayLink(target: self, selector: #selector(gameLoop))
         displayLink?.add(to: .current, forMode: .default)
     }
-
+    
     func stopGameLoop() {
         displayLink?.invalidate()
         displayLink = nil
     }
-
+    
     @objc func gameLoop() {
         guard !isWaitingForTap else { return }
         moveBall()
@@ -109,6 +110,7 @@ class GameViewModel: ObservableObject {
         for brick in bricks {
             if ball.checkCollisionWith(brick.frame) && !brick.isBreaking {
                 gameState.score += selectedDifficulty.pointsPerBrick
+                breakBrickSound.playSound()
                 
                 switch ball.direction {
                 case .up:
@@ -232,6 +234,7 @@ class GameViewModel: ObservableObject {
                 gameState.lives = 0
                 gameState.isGameOver = true
                 stopGameLoop()
+                gameOverSound.playAlertSound()
             } else {
                 resetPositions()
             }
@@ -297,11 +300,6 @@ class GameViewModel: ObservableObject {
         )
         
         self.paddle = paddle
-    
-        /*if let ball = ball {
-            ball.center.x = newX
-            self.ball = ball
-        }*/
     }
     
     func generateBricks() {
@@ -315,7 +313,7 @@ class GameViewModel: ObservableObject {
         
         let horizontalSpacing: CGFloat = 12
         let verticalSpacing: CGFloat = 12
-
+        
         let startX: CGFloat = 50
         let startY: CGFloat = 130
         

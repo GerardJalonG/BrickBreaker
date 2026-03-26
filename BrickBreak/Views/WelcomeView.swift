@@ -9,6 +9,7 @@ import SwiftUI
 struct WelcomeView: View {
     @Binding var selectedDifficulty: GameDifficulty
     var onStart: () -> Void
+    @StateObject var musicManager = MusicManager(soundName: "menu_sound")
     
     var body: some View {
         ZStack {
@@ -76,7 +77,10 @@ struct WelcomeView: View {
                 }
                 .padding(.horizontal, 40)
                 
-                Button(action: onStart) {
+                Button(action: {
+                    musicManager.stopSound()
+                    onStart()
+                }) {
                     Text("Start Game")
                         .font(.headline)
                         .foregroundColor(.black)
@@ -89,6 +93,9 @@ struct WelcomeView: View {
                 
                 Spacer()
             }
+        }
+        .onAppear {
+            musicManager.playSound()
         }
     }
 }

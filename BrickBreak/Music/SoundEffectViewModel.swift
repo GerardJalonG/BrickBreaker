@@ -4,9 +4,7 @@
 //
 //  Created by Dean Martin Garcia on 26/3/26.
 //
-
 import Foundation
-import SwiftUI
 import AudioToolbox
 
 class SoundEffectViewModel: ObservableObject {
@@ -17,7 +15,7 @@ class SoundEffectViewModel: ObservableObject {
     }
     
     private func setUpSounds(soundName: String) {
-        if let soundURL: CFURL = Bundle.main.url(forResource: soundName, withExtension: "mp3") as CFURL? {
+        if let soundURL: CFURL = Bundle.main.url(forResource: soundName, withExtension: "wav") as CFURL? {
             AudioServicesCreateSystemSoundID(soundURL, &soundID)
         }
     }

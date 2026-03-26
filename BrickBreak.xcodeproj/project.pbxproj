@@ -9,8 +9,8 @@
 /* Begin PBXBuildFile section */
 		BFCA733A2F75928300143322 /* menu_sound.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BFCA73392F75928300143322 /* menu_sound.mp3 */; };
 		BFCA733C2F75929C00143322 /* game_sound.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BFCA733B2F75929C00143322 /* game_sound.mp3 */; };
-		BFCA733E2F7592B100143322 /* game_over_sound.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BFCA733D2F7592B100143322 /* game_over_sound.mp3 */; };
-		BFCA73402F7592C500143322 /* break_brick_sound.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BFCA733F2F7592C500143322 /* break_brick_sound.mp3 */; };
+		BFCA734E2F75A3CF00143322 /* game_over_sound.wav in Resources */ = {isa = PBXBuildFile; fileRef = BFCA734D2F75A3CF00143322 /* game_over_sound.wav */; };
+		BFCA73502F75A3D300143322 /* break_brick_sound.wav in Resources */ = {isa = PBXBuildFile; fileRef = BFCA734F2F75A3D300143322 /* break_brick_sound.wav */; };
 		EF5CC9832F719D9400DFA231 /* BrickBreakApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF5CC9822F719D9400DFA231 /* BrickBreakApp.swift */; };
 		EF5CC9872F719D9D00DFA231 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EF5CC9862F719D9D00DFA231 /* Assets.xcassets */; };
 		EF5CC98A2F719D9D00DFA231 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EF5CC9892F719D9D00DFA231 /* Preview Assets.xcassets */; };
@@ -19,8 +19,8 @@
 /* Begin PBXFileReference section */
 		BFCA73392F75928300143322 /* menu_sound.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = menu_sound.mp3; sourceTree = "<group>"; };
 		BFCA733B2F75929C00143322 /* game_sound.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = game_sound.mp3; sourceTree = "<group>"; };
-		BFCA733D2F7592B100143322 /* game_over_sound.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = game_over_sound.mp3; sourceTree = "<group>"; };
-		BFCA733F2F7592C500143322 /* break_brick_sound.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = break_brick_sound.mp3; sourceTree = "<group>"; };
+		BFCA734D2F75A3CF00143322 /* game_over_sound.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = game_over_sound.wav; sourceTree = "<group>"; };
+		BFCA734F2F75A3D300143322 /* break_brick_sound.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = break_brick_sound.wav; sourceTree = "<group>"; };
 		EF5CC97F2F719D9400DFA231 /* BrickBreak.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BrickBreak.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		EF5CC9822F719D9400DFA231 /* BrickBreakApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrickBreakApp.swift; sourceTree = "<group>"; };
 		EF5CC9862F719D9D00DFA231 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -51,8 +51,8 @@
 			children = (
 				BFCA73392F75928300143322 /* menu_sound.mp3 */,
 				BFCA733B2F75929C00143322 /* game_sound.mp3 */,
-				BFCA733D2F7592B100143322 /* game_over_sound.mp3 */,
-				BFCA733F2F7592C500143322 /* break_brick_sound.mp3 */,
+				BFCA734D2F75A3CF00143322 /* game_over_sound.wav */,
+				BFCA734F2F75A3D300143322 /* break_brick_sound.wav */,
 			);
 			path = Sounds;
 			sourceTree = "<group>";
@@ -160,12 +160,12 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BFCA734E2F75A3CF00143322 /* game_over_sound.wav in Resources */,
 				EF5CC98A2F719D9D00DFA231 /* Preview Assets.xcassets in Resources */,
+				BFCA73502F75A3D300143322 /* break_brick_sound.wav in Resources */,
 				EF5CC9872F719D9D00DFA231 /* Assets.xcassets in Resources */,
 				BFCA733A2F75928300143322 /* menu_sound.mp3 in Resources */,
 				BFCA733C2F75929C00143322 /* game_sound.mp3 in Resources */,
-				BFCA73402F7592C500143322 /* break_brick_sound.mp3 in Resources */,
-				BFCA733E2F7592B100143322 /* game_over_sound.mp3 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -1,14 +1,9 @@
-//
-//  GameView.swift
-//  BrickBreak
-//
-//  Created by Dean Martin Garcia on 26/3/26.
-//
 import SwiftUI
 
 struct GameView: View {
     @EnvironmentObject var vm: GameViewModel
     var onBackToMenu: () -> Void
+    @StateObject var musicManager = MusicManager(soundName: "game_sound")
     
     var body: some View {
         ZStack {
@@ -77,6 +72,7 @@ struct GameView: View {
                     HStack(spacing: 16) {
                         Button(action: {
                             vm.restartGame()
+                            musicManager.playSound()
                         }) {
                             Text("Reiniciar")
                                 .font(.headline)
@@ -115,7 +111,6 @@ struct GameView: View {
                 .onChanged { value in
                     vm.movePaddle(to: value.location.x)
                 }
-            
         )
         .onTapGesture {
             if vm.isWaitingForTap && !vm.gameState.isGameOver {
@@ -124,6 +119,13 @@ struct GameView: View {
         }
         .onAppear {
             vm.startGameLoop()
+            musicManager.setVolume(0.15)
+            musicManager.playSound()
+        }
+        .onChange(of: vm.gameState.isGameOver) { isGameOver in
+            if isGameOver {
+                musicManager.stopSound()
+            }
         }
     }
 }
