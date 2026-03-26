@@ -107,8 +107,7 @@ class GameViewModel: ObservableObject {
         guard let ball = ball else { return }
         
         for brick in bricks {
-            if ball.checkCollisionWith(brick.frame) {
-                bricks.removeAll { $0.id == brick.id }
+            if ball.checkCollisionWith(brick.frame) && !brick.isBreaking {
                 gameState.score += selectedDifficulty.pointsPerBrick
                 
                 switch ball.direction {
@@ -126,6 +125,14 @@ class GameViewModel: ObservableObject {
                     ball.direction = .upRight
                 }
                 
+                withAnimation(.easeOut(duration: 0.35)) {
+                    brick.isBreaking = true
+                }
+                
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                    self.bricks.removeAll { $0.id == brick.id }
+                }
+                
                 self.ball = ball
                 break
             }
@@ -133,7 +140,9 @@ class GameViewModel: ObservableObject {
     }
     
     func checkLevelCompleted() {
-        if bricks.isEmpty {
+        let remainingBricks = bricks.filter { !$0.isBreaking }
+        
+        if remainingBricks.isEmpty {
             gameState.level += 1
             
             if let ball = ball {

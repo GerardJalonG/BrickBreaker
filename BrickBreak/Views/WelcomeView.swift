@@ -18,6 +18,12 @@ struct WelcomeView: View {
             VStack(spacing: 24) {
                 Spacer()
                 
+                Image("brickbreaker_icon")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 120, height: 120)
+                    .cornerRadius(24)
+                
                 Text("Brick Breaker")
                     .font(.largeTitle)
                     .fontWeight(.bold)

@@ -42,10 +42,7 @@ struct GameView: View {
             }
             
             ForEach(vm.bricks) { brick in
-                RoundedRectangle(cornerRadius: 6)
-                    .fill(.orange)
-                    .frame(width: brick.width, height: brick.height)
-                    .position(x: brick.center.x, y: brick.center.y)
+                BrickView(brick: brick)
             }
             
             if let ball = vm.ball {
@@ -121,10 +118,10 @@ struct GameView: View {
             
         )
         .onTapGesture {
-                    if vm.isWaitingForTap && !vm.gameState.isGameOver {
-                        vm.startRound()
-                    }
-                }
+            if vm.isWaitingForTap && !vm.gameState.isGameOver {
+                vm.startRound()
+            }
+        }
         .onAppear {
             vm.startGameLoop()
         }
