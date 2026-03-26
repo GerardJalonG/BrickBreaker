@@ -23,7 +23,7 @@ class Ball: Sprite {
         center: CGPoint,
         width: CGFloat,
         height: CGFloat,
-        speed: CGFloat = 4,
+        speed: CGFloat = 5,
         direction: BallDirection = .upRight
     ) {
         self.speed = speed

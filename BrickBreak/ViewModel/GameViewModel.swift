@@ -56,6 +56,8 @@ class GameViewModel: ObservableObject {
         checkWallCollisions()
         checkPaddleCollision()
         checkBottomCollision()
+        checkBrickCollision()
+        checkLevelCompleted()
     }
     
     func moveBall() {
@@ -86,6 +88,47 @@ class GameViewModel: ObservableObject {
         }
         
         self.ball = ball
+    }
+    
+    func checkBrickCollision() {
+        guard let ball = ball else { return }
+        
+        for brick in bricks {
+            if ball.checkCollisionWith(brick.frame) {
+                bricks.removeAll { $0.id == brick.id }
+                gameState.score += 10
+                
+                switch ball.direction {
+                case .up:
+                    ball.direction = .down
+                case .down:
+                    ball.direction = .up
+                case .upLeft:
+                    ball.direction = .downLeft
+                case .upRight:
+                    ball.direction = .downRight
+                case .downLeft:
+                    ball.direction = .upLeft
+                case .downRight:
+                    ball.direction = .upRight
+                }
+                
+                self.ball = ball
+                break
+            }
+        }
+    }
+    
+    func checkLevelCompleted() {
+        if bricks.isEmpty {
+            gameState.level += 1
+            generateBricks()
+            
+            if let ball = ball {
+                ball.speed += 2
+                self.ball = ball
+            }
+        }
     }
     
     func checkWallCollisions() {
