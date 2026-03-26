@@ -13,21 +13,20 @@ struct ContentView: View {
                     Text("Score: \(vm.gameState.score)")
                         .foregroundColor(.white)
                         .font(.headline)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     
-                    Spacer()
-                     
                     Text("Level: \(vm.gameState.level)")
                         .foregroundColor(.white)
                         .font(.headline)
-                    
-                    Spacer()
+                        .frame(maxWidth: .infinity, alignment: .center)
                     
                     HStack(spacing: 4) {
-                        ForEach(0..<vm.gameState.lives, id: \.self) { _ in
+                        ForEach(0..<max(vm.gameState.lives, 0), id: \.self) { _ in
                             Image(systemName: "heart.fill")
                                 .foregroundColor(.red)
                         }
                     }
+                    .frame(maxWidth: .infinity, alignment: .trailing)
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 20)
@@ -63,6 +62,18 @@ struct ContentView: View {
                     vm.movePaddle(to: value.location.x)
                 }
         )
+        .onAppear {
+            vm.startGameLoop()
+        }
+        .alert(isPresented: $vm.gameState.isGameOver) {
+            Alert(
+                title: Text("Game Over"),
+                message: Text("¿Quieres volver a jugar?"),
+                dismissButton: .default(Text("Reiniciar")) {
+                    vm.restartGame()
+                }
+            )
+        }
     }
 }
 

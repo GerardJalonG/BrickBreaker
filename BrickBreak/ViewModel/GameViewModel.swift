@@ -13,6 +13,7 @@ class GameViewModel: ObservableObject {
     @Published var ball: Ball?
     @Published var gameState = GameState()
     @Published var bricks: [Brick] = []
+    private var displayLink: CADisplayLink?
     
     init() {
         let screen = UIScreen.main.bounds
@@ -40,6 +41,166 @@ class GameViewModel: ObservableObject {
         generateBricks()
     }
     
+    func startGameLoop() {
+        displayLink = CADisplayLink(target: self, selector: #selector(gameLoop))
+        displayLink?.add(to: .current, forMode: .default)
+    }
+
+    func stopGameLoop() {
+        displayLink?.invalidate()
+        displayLink = nil
+    }
+
+    @objc func gameLoop() {
+        moveBall()
+        checkWallCollisions()
+        checkPaddleCollision()
+        checkBottomCollision()
+    }
+    
+    func moveBall() {
+        guard let ball = ball else { return }
+        
+        switch ball.direction {
+        case .up:
+            ball.center.y -= ball.speed
+            
+        case .down:
+            ball.center.y += ball.speed
+            
+        case .upLeft:
+            ball.center.x -= ball.speed
+            ball.center.y -= ball.speed
+            
+        case .upRight:
+            ball.center.x += ball.speed
+            ball.center.y -= ball.speed
+            
+        case .downLeft:
+            ball.center.x -= ball.speed
+            ball.center.y += ball.speed
+            
+        case .downRight:
+            ball.center.x += ball.speed
+            ball.center.y += ball.speed
+        }
+        
+        self.ball = ball
+    }
+    
+    func checkWallCollisions() {
+        guard let ball = ball else { return }
+        
+        let radius = ball.width / 2
+        let screenWidth = UIScreen.main.bounds.width
+        
+        if ball.center.x - radius <= 0 {
+            switch ball.direction {
+            case .upLeft:
+                ball.direction = .upRight
+            case .downLeft:
+                ball.direction = .downRight
+            default:
+                break
+            }
+        }
+        
+        if ball.center.x + radius >= screenWidth {
+            switch ball.direction {
+            case .upRight:
+                ball.direction = .upLeft
+            case .downRight:
+                ball.direction = .downLeft
+            default:
+                break
+            }
+        }
+        
+        if ball.center.y - radius <= 0 {
+            switch ball.direction {
+            case .up:
+                ball.direction = .down
+            case .upLeft:
+                ball.direction = .downLeft
+            case .upRight:
+                ball.direction = .downRight
+            default:
+                break
+            }
+        }
+        
+        self.ball = ball
+    }
+    
+    func checkPaddleCollision() {
+        guard let ball = ball, let paddle = paddle else { return }
+        
+        if ball.checkCollisionWith(paddle.frame) {
+            let paddleCenterX = paddle.center.x
+            
+            if ball.center.x < paddleCenterX - 20 {
+                ball.direction = .upLeft
+            } else if ball.center.x > paddleCenterX + 20 {
+                ball.direction = .upRight
+            } else {
+                ball.direction = .up
+            }
+            
+            ball.center.y = paddle.frame.minY - ball.height / 2
+            self.ball = ball
+        }
+    }
+    
+    func checkBottomCollision() {
+        guard let ball = ball else { return }
+        
+        let screenHeight = UIScreen.main.bounds.height
+        let radius = ball.height / 2
+        
+        if ball.center.y - radius > screenHeight {
+            gameState.lives -= 1
+            
+            if gameState.lives <= 0 {
+                gameState.lives = 0
+                gameState.isGameOver = true
+                stopGameLoop()
+            } else {
+                resetPositions()
+            }
+        }
+    }
+    
+    func resetPositions() {
+        let screen = UIScreen.main.bounds
+        
+        let initialPaddle = Paddle(
+            center: CGPoint(
+                x: screen.midX,
+                y: screen.maxY - 150
+            ),
+            width: 120,
+            height: 20
+        )
+        
+        self.paddle = initialPaddle
+        
+        self.ball = Ball(
+            center: CGPoint(
+                x: initialPaddle.center.x,
+                y: initialPaddle.center.y - 25
+            ),
+            width: 16,
+            height: 16
+        )
+    }
+    
+    func restartGame() {
+        gameState = GameState()
+        resetPositions()
+        generateBricks()
+        startGameLoop()
+    }
+    
     func movePaddle(to x: CGFloat) {
         guard let paddle = paddle else { return }
         
@@ -56,10 +217,10 @@ class GameViewModel: ObservableObject {
         
         self.paddle = paddle
     
-        if let ball = ball {
+        /*if let ball = ball {
             ball.center.x = newX
             self.ball = ball
-        }
+        }*/
     }
     
     func generateBricks() {
