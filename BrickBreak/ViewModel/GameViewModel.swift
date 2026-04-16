@@ -14,20 +14,20 @@ class GameViewModel: ObservableObject {
     @Published var bricks: [Brick] = []
     @Published var selectedDifficulty: GameDifficulty = .easy
     @Published var isWaitingForTap = true
-    private var displayLink: CADisplayLink?
-    private var breakBrickSound = SoundEffectViewModel(soundName: "break_brick_sound")
-    private var gameOverSound = SoundEffectViewModel(soundName: "game_over_sound")
     
+    private var displayLink: CADisplayLink?
+    private var soundEffectViewModel = SoundEffectViewModel()
+     
     init() {
         let screen = UIScreen.main.bounds
         
         let initialPaddle = Paddle(
             center: CGPoint(
                 x: screen.midX,
-                y: screen.maxY - 150
+                y: screen.maxY - GameConstants.Paddle.bottomMargin
             ),
-            width: 120,
-            height: 20
+            width: GameConstants.Paddle.width,
+            height: GameConstants.Paddle.height
         )
         
         self.paddle = initialPaddle
@@ -35,10 +35,10 @@ class GameViewModel: ObservableObject {
         self.ball = Ball(
             center: CGPoint(
                 x: initialPaddle.center.x,
-                y: initialPaddle.center.y - 25
+                y: initialPaddle.center.y - GameConstants.Ball.paddleSpacing
             ),
-            width: 16,
-            height: 16,
+            width: GameConstants.Ball.size,
+            height: GameConstants.Ball.size,
             direction: randomInitialDirection()
         )
         
@@ -108,24 +108,9 @@ class GameViewModel: ObservableObject {
         guard let ball = ball else { return }
         
         for brick in bricks {
-            if ball.checkCollisionWith(brick.frame) && !brick.isBreaking {
+            if ball.handleBrickCollision(with: brick) {
                 gameState.score += selectedDifficulty.pointsPerBrick
-                breakBrickSound.playSound()
-                
-                switch ball.direction {
-                case .up:
-                    ball.direction = .down
-                case .down:
-                    ball.direction = .up
-                case .upLeft:
-                    ball.direction = .downLeft
-                case .upRight:
-                    ball.direction = .downRight
-                case .downLeft:
-                    ball.direction = .upLeft
-                case .downRight:
-                    ball.direction = .upRight
-                }
+                soundEffectViewModel.playSound(named: "break_brick_sound")
                 
                 withAnimation(.easeOut(duration: 0.35)) {
                     brick.isBreaking = true
@@ -160,63 +145,15 @@ class GameViewModel: ObservableObject {
     func checkWallCollisions() {
         guard let ball = ball else { return }
         
-        let radius = ball.width / 2
         let screenWidth = UIScreen.main.bounds.width
-        
-        if ball.center.x - radius <= 0 {
-            switch ball.direction {
-            case .upLeft:
-                ball.direction = .upRight
-            case .downLeft:
-                ball.direction = .downRight
-            default:
-                break
-            }
-        }
-        
-        if ball.center.x + radius >= screenWidth {
-            switch ball.direction {
-            case .upRight:
-                ball.direction = .upLeft
-            case .downRight:
-                ball.direction = .downLeft
-            default:
-                break
-            }
-        }
-        
-        if ball.center.y - radius <= 0 {
-            switch ball.direction {
-            case .up:
-                ball.direction = .down
-            case .upLeft:
-                ball.direction = .downLeft
-            case .upRight:
-                ball.direction = .downRight
-            default:
-                break
-            }
-        }
-        
+        ball.handleWallCollision(screenWidth: screenWidth)
         self.ball = ball
     }
     
     func checkPaddleCollision() {
         guard let ball = ball, let paddle = paddle else { return }
         
-        if ball.checkCollisionWith(paddle.frame) {
-            let paddleCenterX = paddle.center.x
-            let centerMargin: CGFloat = 10
-            
-            if ball.center.x < paddleCenterX - centerMargin {
-                ball.direction = .upLeft
-            } else if ball.center.x > paddleCenterX + centerMargin {
-                ball.direction = .upRight
-            } else {
-                ball.direction = .up
-            }
-            
-            ball.center.y = paddle.frame.minY - ball.height / 2
+        if paddle.handleCollision(with: ball) {
             self.ball = ball
         }
     }
@@ -234,7 +171,6 @@ class GameViewModel: ObservableObject {
                 gameState.lives = 0
                 gameState.isGameOver = true
                 stopGameLoop()
-                gameOverSound.playAlertSound()
             } else {
                 resetPositions()
             }
@@ -249,10 +185,10 @@ class GameViewModel: ObservableObject {
         let initialPaddle = Paddle(
             center: CGPoint(
                 x: screen.midX,
-                y: screen.maxY - 150
+                y: screen.maxY - GameConstants.Paddle.bottomMargin
             ),
-            width: 120,
-            height: 20
+            width: GameConstants.Paddle.width,
+            height: GameConstants.Paddle.height
         )
         
         self.paddle = initialPaddle
@@ -260,10 +196,10 @@ class GameViewModel: ObservableObject {
         self.ball = Ball(
             center: CGPoint(
                 x: initialPaddle.center.x,
-                y: initialPaddle.center.y - 25
+                y: initialPaddle.center.y - GameConstants.Ball.paddleSpacing
             ),
-            width: 16,
-            height: 16,
+            width: GameConstants.Ball.size,
+            height: GameConstants.Ball.size,
             speed: currentSpeed,
             direction: randomInitialDirection()
         )
@@ -305,30 +241,18 @@ class GameViewModel: ObservableObject {
     func generateBricks() {
         bricks.removeAll()
         
-        let columns = 5
-        let rows = 4
-        
-        let brickWidth: CGFloat = 55
-        let brickHeight: CGFloat = 20
-        
-        let horizontalSpacing: CGFloat = 12
-        let verticalSpacing: CGFloat = 12
-        
-        let startX: CGFloat = 50
-        let startY: CGFloat = 130
-        
-        for row in 0..<rows {
-            for column in 0..<columns {
-                let shouldCreateBrick = Int.random(in: 1...100) <= 75
+        for row in 0..<GameConstants.Bricks.rows {
+            for column in 0..<GameConstants.Bricks.columns {
+                let shouldCreateBrick = Int.random(in: 1...100) <= GameConstants.Bricks.creationChance
                 
                 if shouldCreateBrick {
-                    let x = startX + CGFloat(column) * (brickWidth + horizontalSpacing)
-                    let y = startY + CGFloat(row) * (brickHeight + verticalSpacing)
+                    let x = GameConstants.Bricks.startX + CGFloat(column) * (GameConstants.Bricks.width + GameConstants.Bricks.horizontalSpacing)
+                    let y = GameConstants.Bricks.startY + CGFloat(row) * (GameConstants.Bricks.height + GameConstants.Bricks.verticalSpacing)
                     
                     let brick = Brick(
                         center: CGPoint(x: x, y: y),
-                        width: brickWidth,
-                        height: brickHeight
+                        width: GameConstants.Bricks.width,
+                        height: GameConstants.Bricks.height
                     )
                     
                     bricks.append(brick)

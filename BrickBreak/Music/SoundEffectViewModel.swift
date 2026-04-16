@@ -8,23 +8,33 @@ import Foundation
 import AudioToolbox
 
 class SoundEffectViewModel: ObservableObject {
-    private var soundID: SystemSoundID = 0
+    private var soundIDs: [String: SystemSoundID] = [:]
     
-    init(soundName: String) {
-        setUpSounds(soundName: soundName)
+    init() {
+        setUpSounds()
     }
     
-    private func setUpSounds(soundName: String) {
-        if let soundURL: CFURL = Bundle.main.url(forResource: soundName, withExtension: "wav") as CFURL? {
-            AudioServicesCreateSystemSoundID(soundURL, &soundID)
+    private func setUpSounds() {
+        let soundNames = ["break_brick_sound", "game_over_sound"]
+        
+        for soundName in soundNames {
+            if let soundURL = Bundle.main.url(forResource: soundName, withExtension: "wav") as CFURL? {
+                var soundID: SystemSoundID = 0
+                AudioServicesCreateSystemSoundID(soundURL, &soundID)
+                soundIDs[soundName] = soundID
+            }
         }
     }
     
-    func playSound() {
-        AudioServicesPlaySystemSound(soundID)
+    func playSound(named soundName: String) {
+        if let soundID = soundIDs[soundName] {
+            AudioServicesPlaySystemSound(soundID)
+        }
     }
     
-    func playAlertSound() {
-        AudioServicesPlayAlertSound(soundID)
+    func playAlertSound(named soundName: String) {
+        if let soundID = soundIDs[soundName] {
+            AudioServicesPlayAlertSound(soundID)
+        }
     }
 }

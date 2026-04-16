@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		BF7D35322F90F6810011C4D2 /* GameConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF7D35312F90F67A0011C4D2 /* GameConstants.swift */; };
 		BFCA733A2F75928300143322 /* menu_sound.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BFCA73392F75928300143322 /* menu_sound.mp3 */; };
 		BFCA733C2F75929C00143322 /* game_sound.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BFCA733B2F75929C00143322 /* game_sound.mp3 */; };
 		BFCA734E2F75A3CF00143322 /* game_over_sound.wav in Resources */ = {isa = PBXBuildFile; fileRef = BFCA734D2F75A3CF00143322 /* game_over_sound.wav */; };
@@ -17,6 +18,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		BF7D35312F90F67A0011C4D2 /* GameConstants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameConstants.swift; sourceTree = "<group>"; };
 		BFCA73392F75928300143322 /* menu_sound.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = menu_sound.mp3; sourceTree = "<group>"; };
 		BFCA733B2F75929C00143322 /* game_sound.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = game_sound.mp3; sourceTree = "<group>"; };
 		BFCA734D2F75A3CF00143322 /* game_over_sound.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = game_over_sound.wav; sourceTree = "<group>"; };
@@ -46,6 +48,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		BF7D35302F90F66F0011C4D2 /* Constants */ = {
+			isa = PBXGroup;
+			children = (
+				BF7D35312F90F67A0011C4D2 /* GameConstants.swift */,
+			);
+			path = Constants;
+			sourceTree = "<group>";
+		};
 		BFCA73302F758CA500143322 /* Sounds */ = {
 			isa = PBXGroup;
 			children = (
@@ -76,6 +86,7 @@
 		EF5CC9812F719D9400DFA231 /* BrickBreak */ = {
 			isa = PBXGroup;
 			children = (
+				BF7D35302F90F66F0011C4D2 /* Constants */,
 				BFCA73432F7594C400143322 /* Music */,
 				BFCA73302F758CA500143322 /* Sounds */,
 				BF05265B2F75602600B9EB6E /* Views */,
@@ -177,6 +188,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				EF5CC9832F719D9400DFA231 /* BrickBreakApp.swift in Sources */,
+				BF7D35322F90F6810011C4D2 /* GameConstants.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

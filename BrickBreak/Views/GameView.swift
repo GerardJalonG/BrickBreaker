@@ -3,6 +3,7 @@ import SwiftUI
 struct GameView: View {
     @EnvironmentObject var vm: GameViewModel
     var onBackToMenu: () -> Void
+    @StateObject var soundEffectViewModel = SoundEffectViewModel()
     @StateObject var musicManager = MusicManager(soundName: "game_sound")
     
     var body: some View {
@@ -22,7 +23,7 @@ struct GameView: View {
                         .font(.headline)
                         .frame(maxWidth: .infinity, alignment: .center)
                     
-                    HStack(spacing: 4) {
+                    HStack(spacing: GameConstants.GameView.heartsSpacing) {
                         ForEach(0..<max(vm.gameState.lives, 0), id: \.self) { _ in
                             Image(systemName: "heart.fill")
                                 .foregroundColor(.red)
@@ -30,8 +31,8 @@ struct GameView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .trailing)
                 }
-                .padding(.horizontal, 20)
-                .padding(.top, 20)
+                .padding(.horizontal, GameConstants.GameView.topHorizontalPadding)
+                .padding(.top, GameConstants.GameView.topPadding)
                 
                 Spacer()
             }
@@ -48,17 +49,17 @@ struct GameView: View {
             }
             
             if let paddle = vm.paddle {
-                RoundedRectangle(cornerRadius: 10)
+                RoundedRectangle(cornerRadius: GameConstants.Paddle.cornerRadius)
                     .fill(.blue)
                     .frame(width: paddle.width, height: paddle.height)
                     .position(x: paddle.center.x, y: paddle.center.y)
             }
             
             if vm.gameState.isGameOver {
-                Color.black.opacity(0.45)
+                Color.black.opacity(GameConstants.GameView.overlayOpacity)
                     .ignoresSafeArea()
                 
-                VStack(spacing: 20) {
+                VStack(spacing: GameConstants.GameView.popupSpacing) {
                     Text("Game Over")
                         .font(.title2)
                         .fontWeight(.bold)
@@ -69,7 +70,7 @@ struct GameView: View {
                         .foregroundColor(.gray)
                         .multilineTextAlignment(.center)
                     
-                    HStack(spacing: 16) {
+                    HStack(spacing: GameConstants.GameView.popupButtonsSpacing) {
                         Button(action: {
                             vm.restartGame()
                             musicManager.playSound()
@@ -78,9 +79,9 @@ struct GameView: View {
                                 .font(.headline)
                                 .foregroundColor(.black)
                                 .frame(maxWidth: .infinity)
-                                .padding(.vertical, 14)
+                                .padding(.vertical, GameConstants.GameView.popupButtonVerticalPadding)
                                 .background(Color.gray.opacity(0.25))
-                                .cornerRadius(18)
+                                .cornerRadius(GameConstants.GameView.popupButtonCornerRadius)
                         }
                         
                         Button(action: {
@@ -92,17 +93,17 @@ struct GameView: View {
                                 .font(.headline)
                                 .foregroundColor(.red)
                                 .frame(maxWidth: .infinity)
-                                .padding(.vertical, 14)
+                                .padding(.vertical, GameConstants.GameView.popupButtonVerticalPadding)
                                 .background(Color.gray.opacity(0.25))
-                                .cornerRadius(18)
+                                .cornerRadius(GameConstants.GameView.popupButtonCornerRadius)
                         }
                     }
                 }
-                .padding(24)
-                .frame(width: 300)
+                .padding(GameConstants.GameView.popupPadding)
+                .frame(width: GameConstants.GameView.popupWidth)
                 .background(Color.white)
-                .cornerRadius(30)
-                .shadow(radius: 20)
+                .cornerRadius(GameConstants.GameView.popupCornerRadius)
+                .shadow(radius: GameConstants.GameView.popupShadowRadius)
             }
         }
         .contentShape(Rectangle())
@@ -119,12 +120,13 @@ struct GameView: View {
         }
         .onAppear {
             vm.startGameLoop()
-            musicManager.setVolume(0.15)
+            musicManager.setVolume(GameConstants.GameView.musicVolume)
             musicManager.playSound()
         }
         .onChange(of: vm.gameState.isGameOver) { isGameOver in
             if isGameOver {
                 musicManager.stopSound()
+                soundEffectViewModel.playSound(named: "game_over_sound")
             }
         }
     }

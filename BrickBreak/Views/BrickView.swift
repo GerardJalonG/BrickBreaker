@@ -4,19 +4,29 @@
 //
 //  Created by Dean Martin Garcia on 26/3/26.
 //
-
 import SwiftUI
 
 struct BrickView: View {
     @ObservedObject var brick: Brick
     
     var body: some View {
-        RoundedRectangle(cornerRadius: 6)
+        RoundedRectangle(cornerRadius: GameConstants.Bricks.cornerRadius)
             .fill(.orange)
             .frame(width: brick.width, height: brick.height)
-            .scaleEffect(brick.isBreaking ? 1.8 : 1.0)
-            .opacity(brick.isBreaking ? 0.0 : 1.0)
+            .scaleEffect(
+                brick.isBreaking
+                ? GameConstants.Bricks.breakingScale
+                : GameConstants.Bricks.normalScale
+            )
+            .opacity(
+                brick.isBreaking
+                ? GameConstants.Bricks.breakingOpacity
+                : GameConstants.Bricks.normalOpacity
+            )
             .position(x: brick.center.x, y: brick.center.y)
-            .animation(.easeOut(duration: 0.35), value: brick.isBreaking)
+            .animation(
+                .easeOut(duration: GameConstants.Bricks.breakingAnimationDuration),
+                value: brick.isBreaking
+            )
     }
 }

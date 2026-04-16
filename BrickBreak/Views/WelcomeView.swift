@@ -16,14 +16,17 @@ struct WelcomeView: View {
             Color.black
                 .ignoresSafeArea()
             
-            VStack(spacing: 24) {
+            VStack(spacing: GameConstants.WelcomeView.verticalSpacing) {
                 Spacer()
                 
                 Image("brickbreaker_icon")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 120, height: 120)
-                    .cornerRadius(24)
+                    .frame(
+                        width: GameConstants.WelcomeView.iconSize,
+                        height: GameConstants.WelcomeView.iconSize
+                    )
+                    .cornerRadius(GameConstants.WelcomeView.iconCornerRadius)
                 
                 Text("Brick Breaker")
                     .font(.largeTitle)
@@ -34,7 +37,7 @@ struct WelcomeView: View {
                     .font(.headline)
                     .foregroundColor(.white)
                 
-                VStack(spacing: 12) {
+                VStack(spacing: GameConstants.WelcomeView.difficultyButtonsSpacing) {
                     Button(action: {
                         selectedDifficulty = .easy
                     }) {
@@ -51,8 +54,12 @@ struct WelcomeView: View {
                             }
                         }
                         .padding()
-                        .background(selectedDifficulty == .easy ? Color.blue : Color.gray.opacity(0.3))
-                        .cornerRadius(10)
+                        .background(
+                            selectedDifficulty == .easy
+                            ? Color.blue
+                            : Color.gray.opacity(GameConstants.WelcomeView.unselectedOpacity)
+                        )
+                        .cornerRadius(GameConstants.WelcomeView.buttonCornerRadius)
                     }
                     
                     Button(action: {
@@ -71,11 +78,15 @@ struct WelcomeView: View {
                             }
                         }
                         .padding()
-                        .background(selectedDifficulty == .hard ? Color.blue : Color.gray.opacity(0.3))
-                        .cornerRadius(10)
+                        .background(
+                            selectedDifficulty == .hard
+                            ? Color.blue
+                            : Color.gray.opacity(GameConstants.WelcomeView.unselectedOpacity)
+                        )
+                        .cornerRadius(GameConstants.WelcomeView.buttonCornerRadius)
                     }
                 }
-                .padding(.horizontal, 40)
+                .padding(.horizontal, GameConstants.WelcomeView.horizontalPadding)
                 
                 Button(action: {
                     musicManager.stopSound()
@@ -87,9 +98,9 @@ struct WelcomeView: View {
                         .frame(maxWidth: .infinity)
                         .padding()
                         .background(Color.white)
-                        .cornerRadius(10)
+                        .cornerRadius(GameConstants.WelcomeView.buttonCornerRadius)
                 }
-                .padding(.horizontal, 40)
+                .padding(.horizontal, GameConstants.WelcomeView.horizontalPadding)
                 
                 Spacer()
             }
