@@ -33,7 +33,7 @@ struct WelcomeView: View {
                     .fontWeight(.bold)
                     .foregroundColor(.white)
                 
-                Text("Select difficulty")
+                Text("Seleccionar Dificultad")
                     .font(.headline)
                     .foregroundColor(.white)
                 
@@ -42,7 +42,7 @@ struct WelcomeView: View {
                         selectedDifficulty = .easy
                     }) {
                         HStack {
-                            Text("Easy")
+                            Text("Fácil")
                                 .foregroundColor(.white)
                                 .font(.headline)
                             
@@ -66,7 +66,7 @@ struct WelcomeView: View {
                         selectedDifficulty = .hard
                     }) {
                         HStack {
-                            Text("Hard")
+                            Text("Dificíl")
                                 .foregroundColor(.white)
                                 .font(.headline)
                             
@@ -92,7 +92,7 @@ struct WelcomeView: View {
                     musicManager.stopSound()
                     onStart()
                 }) {
-                    Text("Start Game")
+                    Text("Comenzar Partida")
                         .font(.headline)
                         .foregroundColor(.black)
                         .frame(maxWidth: .infinity)

@@ -60,12 +60,12 @@ struct GameView: View {
                     .ignoresSafeArea()
                 
                 VStack(spacing: GameConstants.GameView.popupSpacing) {
-                    Text("Game Over")
+                    Text("Fin de la Partida")
                         .font(.title2)
                         .fontWeight(.bold)
                         .foregroundColor(.black)
                     
-                    Text("¿Qué quieres hacer?")
+                    Text("¿Qué quieres hacer")
                         .font(.headline)
                         .foregroundColor(.gray)
                         .multilineTextAlignment(.center)
@@ -89,7 +89,7 @@ struct GameView: View {
                             vm.gameState.isGameOver = false
                             onBackToMenu()
                         }) {
-                            Text("Menú")
+                            Text("Volver al Menú")
                                 .font(.headline)
                                 .foregroundColor(.red)
                                 .frame(maxWidth: .infinity)

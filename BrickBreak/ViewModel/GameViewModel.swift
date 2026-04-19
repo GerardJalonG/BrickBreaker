@@ -236,6 +236,12 @@ class GameViewModel: ObservableObject {
         )
         
         self.paddle = paddle
+        
+        if isWaitingForTap, let ball = ball {
+            ball.center.x = newX
+            ball.center.y = paddle.center.y - GameConstants.Ball.paddleSpacing
+            self.ball = ball
+        }
     }
     
     func generateBricks() {

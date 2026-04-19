@@ -320,6 +320,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"BrickBreak/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = BrickBreak/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Brick Breaker";
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -341,6 +342,7 @@
 				DEVELOPMENT_ASSET_PATHS = "\"BrickBreak/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = BrickBreak/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Brick Breaker";
 				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
