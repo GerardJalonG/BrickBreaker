@@ -14,7 +14,7 @@ class MusicManager: ObservableObject {
                 audioPlayer = try AVAudioPlayer(contentsOf: soundURL)
                 audioPlayer?.prepareToPlay()
                 audioPlayer?.numberOfLoops = -1
-                audioPlayer?.volume = 0.2
+                audioPlayer?.volume = 0.01
             } catch {
                 fatalError("AVAudioPlayer error")
             }

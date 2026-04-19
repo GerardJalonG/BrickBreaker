@@ -13,12 +13,12 @@ struct GameView: View {
             
             VStack {
                 HStack {
-                    Text("Score: \(vm.gameState.score)")
+                    Text("Puntuación: \(vm.gameState.score)")
                         .foregroundColor(.white)
                         .font(.headline)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     
-                    Text("Level: \(vm.gameState.level)")
+                    Text("Nivel: \(vm.gameState.level)")
                         .foregroundColor(.white)
                         .font(.headline)
                         .frame(maxWidth: .infinity, alignment: .center)

@@ -67,6 +67,6 @@ enum GameConstants {
         static let popupButtonVerticalPadding: CGFloat = 14
         static let popupButtonCornerRadius: CGFloat = 18
         
-        static let musicVolume: Float = 0.15
+        static let musicVolume: Float = 0.01
     }
 }
